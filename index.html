@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Expense Tracker</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#14505c">
+</head>
+<body>
+<main>
+  <header>
+    <div class="top"><h1>My expenses</h1><button type="button" id="theme-toggle">Dark mode</button></div>
+    <p>Total spent</p>
+    <strong>රු <span id="total">0.00</span></strong>
+  </header>
+
+  <button type="button" id="sign-in" class="primary" hidden>Sign in with Google</button>
+  <div id="app" hidden>
+  <form id="expense-form">
+    <label>Amount (රු)<input type="number" id="amount" step="0.01" min="0.01" inputmode="decimal" required></label>
+    <label>Date<input type="date" id="date" required></label>
+    <label class="wide">What did you buy?<input type="text" id="description" required></label>
+    <label>Category<select id="category"><option value="">Select category</option></select></label>
+    <label>Paid with<select id="paymentMethod">
+      <option value="">Select method</option>
+      <option>Cash</option><option>Combank Card</option><option>BOC Card</option>
+      <option>Sampath Bank Credit Card</option><option>ComBank Credit</option><option>MoneyMarket</option>
+      <option>NDB Credit Card</option><option>DFCC Credit Card</option>
+    </select></label>
+    <label class="wide">Your name (optional)<input type="text" id="userName"></label>
+    <button class="primary wide">Add expense</button>
+  </form>
+
+  <div class="top"><h2>History</h2><button type="button" id="export-btn">Export to Excel (CSV)</button></div>
+  <ul id="expense-list"></ul>
+  <button type="button" id="sign-out">Sign out</button>
+  </div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

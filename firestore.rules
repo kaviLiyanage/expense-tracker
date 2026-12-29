@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /expenses/{id} {
+      // Only these Google accounts can see or change the data
+      allow read, write: if request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in [
+          'you@gmail.com',
+          'family@gmail.com'
+        ];
+    }
+  }
+}
