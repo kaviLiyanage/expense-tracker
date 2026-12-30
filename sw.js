@@ -1,4 +1,4 @@
-const CACHE_NAME = 'expense-app-v7';
+const CACHE_NAME = 'expense-app-v8';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'config.js', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', event => {

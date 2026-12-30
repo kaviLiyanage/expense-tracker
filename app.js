@@ -13,6 +13,13 @@ const failed = err => alert(err.code === 'permission-denied'
 
 const $ = id => document.getElementById(id);
 
+// Today in local time (toISOString gives UTC, which is yesterday before 5.30 am in Sri Lanka)
+function today() {
+    const d = new Date();
+    return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+}
+const money = n => n.toLocaleString('en-LK', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
 const EXPENSE = { 'Food': '🍽️', 'Transport': '🚗', 'Groceries': '🛒', 'Shopping': '🛍️', 'Entertainment': '🎬', 'Health': '🏥', 'Bills': '🧾', 'Gifts': '🎁', 'Loaner (Gave)': '📤', 'Loanee (Paid)': '📥', 'Home Appliance': '🔌', 'Withdraw': '💵', 'Car Service': '🔧', 'Car Fuel': '⛽', 'Other': '📦' };
 const INCOME = { 'Salary': '💼', 'Business': '🏪', 'Interest': '📈', 'Loan repaid to me': '🤝', 'Borrowed': '🙏', 'Other income': '🎀' };
 const ACCOUNTS = { 'Cash': '💵', 'Combank Card': '💳', 'BOC Card': '💳', 'Sampath Bank Credit Card': '💎', 'ComBank Credit': '💎', 'MoneyMarket': '🌱', 'NDB Credit Card': '💎', 'DFCC Credit Card': '💎' };
