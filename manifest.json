@@ -3,8 +3,8 @@
     "short_name": "Expenses",
     "start_url": "./",
     "display": "standalone",
-    "background_color": "#eef3f2",
-    "theme_color": "#14505c",
+    "background_color": "#fbf1fa",
+    "theme_color": "#7c5cd6",
     "description": "Track your daily expenses",
     "icons": [
         {
